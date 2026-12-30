@@ -18,11 +18,14 @@ function Slider({p,reverse}){
 
 mount('home',<>
   <section className="intro wrap">
+    <div>
     <p className="hello">Hello, I am</p>
     <h1>Neha Nikam</h1>
     <h3>MERN Stack Developer from Pune</h3>
     <p>B.Sc. Computer Science graduate (2026). I build full-stack web apps with React, Node.js, Express and MongoDB, and I am looking for an entry-level Software Developer role.</p>
     <a className="btn" href="/projects.html">See my work</a><a className="btn line" href={resume} download>Resume</a>
+    </div>
+    <img className="photo" src="/neha.webp" alt="Neha Nikam" width="961" height="1448"/>
   </section>
   <section>{projects.map((p,i)=><Slider key={p.id} p={p} reverse={i%2===1}/>)}</section>
 </>);

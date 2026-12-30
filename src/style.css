@@ -16,6 +16,11 @@ main{animation:in .7s ease both;min-height:75vh}
 .intro h1{font-size:clamp(3rem,10vw,5.5rem);animation-delay:.15s}
 .intro h3{color:#c28c1a;font-size:1.5rem;animation-delay:.3s}
 .intro p{max-width:36em;margin:10px auto;animation-delay:.4s}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:50px;text-align:left;padding-top:50px}
+.intro h1{font-size:clamp(3rem,7vw,5rem)}
+.intro p{margin-left:0}
+.photo{justify-self:center;width:100%;max-width:380px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:20px;background:linear-gradient(160deg,#4fb8c4,#167399);box-shadow:0 10px 34px #14213a33}
+@media(max-width:800px){.intro{grid-template-columns:1fr;text-align:center;gap:24px}.intro p{margin-left:auto}.photo{order:-1;max-width:300px}}
 .hello{color:#147d8f;font-weight:700}
 .btn{display:inline-block;margin:14px 10px 0 0;padding:11px 24px;border-radius:12px;background:#e9b84a;font-weight:700;transition:translate .2s}
 .btn:hover{translate:0 -3px}
