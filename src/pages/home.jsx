@@ -1,5 +1,5 @@
 import React from 'react';
-import {mount,resume} from '../layout';
+import {mount,resume,out} from '../layout';
 import {projects} from '../data';
 import {shotsOf} from '../shots';
 
@@ -16,6 +16,13 @@ function Slider({p,reverse}){
     </div></div></div>;
 }
 
+const email='nehanikam.web@gmail.com';
+function send(e){
+  e.preventDefault();
+  const d=new FormData(e.target);
+  window.location.href=`mailto:${email}?subject=${encodeURIComponent('Portfolio message from '+d.get('name'))}&body=${encodeURIComponent(d.get('message')+'\n\n'+d.get('name')+'\n'+d.get('email'))}`;
+}
+
 mount('home',<>
   <section className="intro wrap">
     <div>
@@ -28,4 +35,21 @@ mount('home',<>
     <img className="photo" src="/neha.webp" alt="Neha Nikam" width="961" height="1448"/>
   </section>
   <section>{projects.map((p,i)=><Slider key={p.id} p={p} reverse={i%2===1}/>)}</section>
+  <section className="wrap contact">
+    <h2 className="title">Contact Me</h2>
+    <div className="cgrid">
+      <form className="card" onSubmit={send}>
+        <label>Name<input name="name" required/></label>
+        <label>Email<input name="email" type="email" required/></label>
+        <label>Message<textarea name="message" rows="4" required/></label>
+        <button className="btn">Send message</button>
+      </form>
+      <div className="card">
+        <p><b>Email</b><br/><a href={`mailto:${email}`}>{email}</a></p>
+        <p><b>LinkedIn</b><br/><a href="https://linkedin.com/in/neha-nikam-741038344" {...out}>neha-nikam-741038344</a></p>
+        <p><b>GitHub</b><br/><a href="https://github.com/nehanikam-web" {...out}>nehanikam-web</a></p>
+        <p><b>Location</b><br/>Pune, Maharashtra</p>
+      </div>
+    </div>
+  </section>
 </>);

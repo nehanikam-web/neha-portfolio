@@ -21,6 +21,11 @@ main{animation:in .7s ease both;min-height:75vh}
 .intro p{margin-left:0}
 .photo{justify-self:center;width:100%;max-width:380px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:20px;background:linear-gradient(160deg,#4fb8c4,#167399);box-shadow:0 10px 34px #14213a33}
 @media(max-width:800px){.intro{grid-template-columns:1fr;text-align:center;gap:24px}.intro p{margin-left:auto}.photo{order:-1;max-width:300px}}
+.contact .title{text-align:center}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;overflow-wrap:anywhere}
+.cgrid label{display:block;margin-bottom:14px;font-weight:600}
+.cgrid input,.cgrid textarea{display:block;width:100%;margin-top:4px;padding:10px 14px;border:1px solid #14213a40;border-radius:10px;font:inherit;background:#fff;color:inherit}
+.cgrid button{border:0;cursor:pointer;font:700 1rem Manrope,system-ui,sans-serif;color:inherit;margin-top:0}
 .hello{color:#147d8f;font-weight:700}
 .btn{display:inline-block;margin:14px 10px 0 0;padding:11px 24px;border-radius:12px;background:#e9b84a;font-weight:700;transition:translate .2s}
 .btn:hover{translate:0 -3px}
